@@ -4,6 +4,9 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const pesos = n => '$' + Math.round(n).toLocaleString('es-CL'), cm = n => String(n).replace('.', ',');
 const ico = (k, t = 20) => `<svg width="${t}" height="${t}" aria-hidden="true"><use href="#i-${k}"/></svg>`;
 const pieza = id => PIEZAS.find(p => p.id === +id), piezasDe = t => PIEZAS.filter(p => p.t === t);
+// «A pedido» y «Vende aquí» están hechas y ocultas (Iga, 26-12-2026). Para mostrarlas, sacar su nombre de esta lista.
+const OCULTAS = ['pedido', 'vende'];
+document.documentElement.classList.add(...OCULTAS.map(k => 'sin-' + k));
 const enCelu = window.name === 'celular', quieto = matchMedia('(prefers-reduced-motion: reduce)');
 if (enCelu) $('#barra').hidden = true;
 
@@ -91,7 +94,7 @@ function catalogo() {
   const L = PIEZAS.filter(p => pasa(p)), por = { nuevo: () => 0, menor: (a, b) => a.p - b.p, mayor: (a, b) => b.p - a.p, nombre: (a, b) => a.n.localeCompare(b.n, 'es') }[F.orden]; if (F.orden === 'nuevo') L.sort((a, b) => b.id - a.id); else L.sort(por);
   apagar(); $('#cat-titulo').textContent = F.uso ? USOS.find(u => u.k === F.uso).n : F.q ? `Resultados para «${F.q}»` : 'Catálogo';
   $('#cat-cuenta').textContent = L.length === 1 ? '1 pieza' : `${L.length} piezas`; $$('#cat-usos .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.uso === F.uso));
-  $('#cat-grilla').innerHTML = L.map(tarjeta).join('') || '<div class="nada"><h3>No hay piezas con esos filtros</h3><p>Prueba quitando alguno, o pídela: un taller puede hacerla.</p><a class="b chico" href="#pedido">Pedir una pieza</a></div>';
+  $('#cat-grilla').innerHTML = L.map(tarjeta).join('') || '<div class="nada"><h3>No hay piezas con esos filtros</h3><p>Prueba quitando alguno' + (OCULTAS.includes('pedido') ? '' : ', o pídela: un taller puede hacerla') + '.</p><a class="b chico" href="#pedido">Pedir una pieza</a></div>';
   $('#n-3d').textContent = PIEZAS.filter(p => p.m && pasa(p, 'tres')).length; $('#n-ya').textContent = PIEZAS.filter(p => !p.dias && pasa(p, 'ya')).length;
   $$('[data-t]').forEach(i => { i.checked = F.t.includes(i.dataset.t); i.nextElementSibling.textContent = PIEZAS.filter(p => p.t === i.dataset.t && pasa(p, 't')).length; });
   $('#f-3d').checked = F.tres; $('#f-ya').checked = F.ya; $('#f-precio').value = F.max; $('#f-precio-v').textContent = pesos(F.max); $('#orden').value = F.orden; $('#limpiar').hidden = !(F.tres || F.ya || F.t.length || F.max < 25000 || F.q);
@@ -243,7 +246,7 @@ let tAviso; function avisar(s) { const a = $('#aviso'); a.textContent = s; a.hid
 let vista;
 function ir() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'inicio', [v, ...r] = h.split('-'), x = r.join('-'); if (h === 'cambios') return mostrar('cambios');
-  const nueva = $(`#vistas > [data-v="${v}"]`) ? v : 'inicio', cambia = nueva !== vista || ['pieza', 'taller', 'catalogo'].includes(nueva); vista = nueva; mostrar('sitio'); document.body.dataset.vista = vista; apagar(); principal?.soltar(); abrir(false); $('#tope').classList.remove('abierto'); $('#abre-menu').setAttribute('aria-expanded', false);
+  const nueva = $(`#vistas > [data-v="${v}"]`) && !OCULTAS.includes(v) ? v : 'inicio', cambia = nueva !== vista || ['pieza', 'taller', 'catalogo'].includes(nueva); vista = nueva; mostrar('sitio'); document.body.dataset.vista = vista; apagar(); principal?.soltar(); abrir(false); $('#tope').classList.remove('abierto'); $('#abre-menu').setAttribute('aria-expanded', false);
   $$('#vistas > [data-v]').forEach(d => { d.hidden = d.dataset.v !== vista; }); $$('.tope nav a').forEach(a => { const k = a.hash.slice(1); a.toggleAttribute('aria-current', k === vista || (k === 'talleres' && vista === 'taller') || (k === 'catalogo' && vista === 'pieza')); });
   if (vista === 'inicio') { portada(); if (mirador && miraCont?.closest('#marco') || miraCont && !miraCont.isConnected) montarMirador($('#mirador .foto'), pieza(enCasa)); } else if (vista === 'catalogo') { F.uso = USOS.some(u => u.k === x) ? x : ''; catalogo(); } else if (vista === 'pieza') ficha(x); else if (vista === 'taller') taller(TALLERES[x] ? x : 'aritos'); else if (vista === 'pedido' || vista === 'vende') banco(vista); else if (vista === 'pago') pintaCarro();
   const an = x && document.getElementById(h); if (an) an.scrollIntoView({ block: 'start' }); else if (cambia) scrollTo(0, 0);

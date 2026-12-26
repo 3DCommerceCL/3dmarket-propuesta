@@ -181,6 +181,9 @@ input[type=range] { width: 100%; height: 34px; accent-color: var(--violeta); mar
 /* Pie */
 .pie { padding: clamp(38px, 5vw, 64px) var(--lado) 30px; background: var(--uva); color: #fff; } .pie .cols { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 30px 40px; } .pie svg { height: 74px; width: auto; } .pie h3 { font-size: 16px; margin-bottom: 6px; } .pie a { display: inline-flex; align-items: center; min-height: 36px; color: #e4d9fb; text-decoration: none; } .pie a:hover { color: #fff; text-decoration: underline; } .pie .cierre { margin-top: 34px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .22); color: #cdbdf0; font-size: 15px; } .pie .cols p { margin-top: 16px; max-width: 34ch; color: #e4d9fb; }
 
+/* Secciones ocultas: la banda, su página y todo lo que lleva a ellas */
+.sin-pedido :is(.pide, a[href="#pedido"], li:has(> a[href="#pedido"]), tr:has(a[href="#pedido"])), .sin-vende :is(.banda.vende, a[href^="#vende"], li:has(> a[href^="#vende"]), tr:has(a[href="#vende"])), .sin-pedido.sin-vende .falta-mas { display: none !important; }
+
 /* Qué cambia */
 .cambios { padding: clamp(30px, 4vw, 60px) var(--lado) 90px; } .cambios .intro { max-width: 68ch; } .cambios .intro p { margin-top: 14px; font-size: 18px; } .cambios h2 { margin: 54px 0 18px; font-size: clamp(25px, 2.6vw, 34px); }
 .antes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 30px; } .antes figcaption { margin-top: 8px; color: var(--suave); font-size: 15px; } .antes img { width: 100%; border-radius: 12px; border: 1px solid var(--raya); }
