@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Refresh de 3DMarket</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Prototipo navegable de la nueva tienda 3DMarket, un marketplace chileno de piezas impresas en 3D. Se recorre como una tienda real: portada con una lámpara que se imprime capa por capa y se gira, catálogo con filtros, ficha con visor 3D y realidad aumentada simulada, página de taller, pedidos a medida, venta para talleres y carrito. Fondo violeta, blanco y naranjo. También sirve como maqueta o propuesta de rediseño web.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,500..900&family=Figtree:wght@400..800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-vista="inicio">
+<svg class="oculto" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 683.5 397.2"><path fill="currentColor" d="M274.6,127.7c2.5,1.2,5,2.2,7.4,3.4c19.5,10.4,30.4,26.4,32,48.6c0.9,12-0.3,23.7-4.2,35.1 c-6.1,18-19.3,29.2-36.2,36.7c-14.2,6.2-29.2,9-44.6,10.4c-10.3,0.9-20.7,0.7-31.1,0.7c-55.5,0-111,0-166.5,0 c-18.3,0-31.1-12.9-31.1-31.2c0-10.9,0.1-21.7-0.1-32.6c-0.1-3.2,0.9-3.9,4-3.9C72.5,195,140.7,195,209,195c4.4,0,8.7-0.5,12.9-2 c7.2-2.7,10.7-8,10.7-16.3c0-7.8-3.4-12.8-10.5-15.6c-5.5-2.2-11.3-2-17-2c-50.1,0-100.2,0-150.3,0.1c-3.4,0-4.3-0.8-4.2-4.3 c0.4-16.1,0.6-32.2,0.7-48.3c0-3.2,0.9-3.9,4-3.9c50,0.1,100,0.1,150,0.1c5.5,0,11-0.3,16.3-2.2c7.3-2.7,10-7.1,10-16.1 c-0.1-7.2-3.2-11.5-10.2-13.9c-3.9-1.4-7.9-2.1-12.1-2.1c-68.1,0-136.2,0-204.3,0.1c-3.9,0-4.8-1.1-4.7-4.8 c0.3-11.5,0.1-23,0.4-34.5C0.7,13.7,14.6,0.1,30.3,0.1C90.5,0,150.8-0.1,211,0.2c21.6,0.1,42.8,3.4,62.4,13.5 c41.8,21.5,42.3,70.9,24.7,95.4c-5.5,7.6-12.6,13.1-21,17.1C276.3,126.5,275.2,126.5,274.6,127.7z"/><path fill="currentColor" d="M461.2,68.3c-37.5,0-75,0-112.5,0.1c-3.2,0-4.3-0.5-4.2-4c0.2-13,0.3-26,0-39C344.3,10.1,358.3-0.1,370-0.1 c67.2,0.3,134.5-0.2,201.7,0.3c42.5,0.3,74.7,19.9,96.8,56c10.4,17,15,35.8,15,55.7c0,13.4,0,26.7,0,40.1 c0,51.8-38.7,98.6-89.6,108.4c-7.9,1.5-15.8,2.3-23.8,2.3c-66.7,0-133.5,0-200.2,0c-9.4,0-16.9-3.7-22.2-11.6 c-2-2.9-3.1-6.1-3.1-9.8c0.1-41.7,0.1-83.5,0-125.2c0-3.4,0.9-4.1,4.2-4.1c20.1,0.2,40.2,0.1,60.4,0c2.9,0,3.8,0.7,3.8,3.7 c-0.1,25,0,50-0.1,75c0,3.1,0.8,3.9,3.9,3.9c52-0.1,104,0,156-0.1c22.4,0,42.7-20.4,42.7-42.8c0-13.4,0-26.7,0-40.1 c0-23.5-19.2-43-42.8-43.3c-12.9-0.1-25.7,0-38.6,0C509.6,68.3,485.4,68.3,461.2,68.3z"/><path fill="var(--market,currentColor)" d="M55.9,372.7c3.7-6.4,7.1-12.1,10.4-17.9c6.6-11.4,13.3-22.9,19.8-34.4c2-3.5,4.7-5.3,8.8-5.2 c4.5,0.1,9,0.2,13.5,0c2.9-0.2,3.6,0.7,3.6,3.5c-0.1,15.9-0.1,31.7-0.1,47.6c0,7.6,0,15.2,0,22.9c0,5.4-2.4,7.8-7.8,7.8 c-3.5,0-7-0.2-10.5,0.1c-2.6,0.2-3.1-0.8-3.1-3.2c0.1-12.4,0-24.7,0-37.3c-1.5,0.7-1.8,1.9-2.3,2.9c-5.8,10-11.7,20-17.4,30.1 c-1.8,3.2-4.1,4.7-7.8,4.5c-4.7-0.2-9.5-0.2-14.2,0c-3.6,0.1-5.8-1.4-7.5-4.4c-5.5-9.6-11.1-19.2-16.6-28.8 c-0.8-1.4-1.7-2.9-3.2-4.1c0,1.2,0,2.4,0,3.5c0,11-0.1,22,0.1,33c0.1,3.2-1,4.1-4,3.8c-3.2-0.3-6.5,0-9.7-0.1 c-5.1-0.1-7.5-2.5-7.6-7.6c0-2.5,0-5,0-7.5c0-21,0.1-42-0.1-63c0-2.9,0.6-4,3.7-3.8c4.4,0.3,8.7,0.2,13.1,0c4.2-0.2,7,1.5,9.1,5.2 C35.6,337.7,45.6,354.8,55.9,372.7z"/><path fill="var(--market,currentColor)" d="M353.3,396.8c-9.6,0-18.4,0.1-27.2,0c-2.4,0-4.1-1.8-5.5-3.5c-4.1-5-8.3-10-12.2-15.1 c-1.2-1.5-2.3-2.2-4.3-2.2c-10.5,0.1-21,0.1-31.5,0c-2.5,0-3.3,0.7-3.1,3.2c0.2,3.1,0.1,6.2,0,9.4c-0.2,5.6-3.1,8.5-8.7,8.5 c-3.5,0-7-0.1-10.5,0c-1.8,0.1-2.3-0.6-2.3-2.4c0.1-23.6,0-47.2,0.1-70.8c0-5.1,3.2-8.5,8.1-8.5c22.6,0.2,45.2-1,67.8,0.7 c8.3,0.6,15.9,3.8,22.3,9.5c12.1,10.7,13.5,37.3-9.8,46.6c-3.9,1.6-3.8,1.5-0.9,4.7C341.3,383.3,347,389.8,353.3,396.8z M296.2,336.8C296.2,336.8,296.2,336.8,296.2,336.8c-8-0.1-16,0-24-0.1c-2.1,0-2.8,0.5-2.8,2.7c0.2,4.4,0.1,8.7,0,13.1 c0,1.3-0.1,2.4,1.8,2.4c16.2-0.1,32.5,0,48.7-0.2c3.3,0,6.4-1.3,8.2-4.4c3.6-6-0.6-13.1-8.1-13.4 C312.1,336.6,304.1,336.8,296.2,336.8z"/><path fill="var(--market,currentColor)" d="M520.9,397c-12.7,0-25.5,0-38.2,0c-6.9,0-9.5-2.6-9.5-9.5c0-21,0-42,0-63c0-6.2,2.9-9.2,9.2-9.2 c25.6,0,51.2,0,76.9,0c6.2,0,9.1,2.9,9.4,9.2c0.6,11.4,0.6,11.4-10.6,11.4c-20,0-40,0.1-60-0.1c-2.9,0-3.8,0.7-3.7,3.7 c0.2,7.9,0,7.9,7.8,7.9c13.5,0,27,0.1,40.5-0.1c2.7,0,4,0.4,3.8,3.6c-0.3,3.7-0.2,7.5,0,11.2c0.2,2.6-0.7,3.3-3.3,3.3 c-15-0.1-30,0-45-0.1c-2.6,0-3.7,0.4-3.6,3.4c0.2,8.8,0,8.8,9,8.8c20.2,0,40.5,0.1,60.7-0.1c4,0,5,1.2,4.5,4.8 c-0.3,2.2,0.1,4.5-0.1,6.7c-0.4,5.3-3.4,8.2-8.7,8.2C546.9,397,533.9,397,520.9,397z"/><path fill="var(--market,currentColor)" d="M240.5,396.8c-7,0-13.7,0.3-20.3-0.1c-3.9-0.2-6.7-3-8.1-6.5c-2.4-6.5-6.6-8.2-13.4-7.9 c-14.6,0.6-29.2,0.3-43.8,0.1c-2.4,0-4,0.6-4.9,2.9c-0.7,1.7-1.9,3.2-2.7,4.9c-2.4,4.7-6.2,6.9-11.5,6.8c-5.6-0.1-11.2,0-17.4,0 c4.3-7.5,8.2-14.6,12.2-21.6c10-17.7,20.2-35.2,30.1-53c2.8-5.1,6.7-7.4,12.4-7.2c4.7,0.1,9.5,0,14.2,0c4.6,0,8.3,1.7,10.6,5.8 c14,24.7,28,49.4,42,74.1C240.2,395.6,240.3,396.1,240.5,396.8z M179.6,333.1c-6.1,10.8-12,21.1-17.9,31.6c12.3,0,23.9,0,35.9,0 C191.6,354.2,185.8,343.9,179.6,333.1z"/><path fill="var(--market,currentColor)" d="M389.6,349.9c12.9-10.8,25.1-21.1,37.3-31.3c1.7-1.5,3.5-2.9,5.9-2.9c9.5-0.1,18.9,0,29.3,0 c-5.5,4.7-10.4,8.8-15.3,12.9c-8.6,7.2-17.3,14.4-25.7,21.8c-4.2,3.7-5,2.8,0,7.3c10.3,9.3,21.5,17.5,32.5,25.9 c3.3,2.5,6.5,5,9.9,7.4c1.8,1.3,2.4,2.9,2,4.8c-0.5,2.3-2.5,1.1-3.7,1.1c-7.6,0.1-15.2,0-22.9,0.1c-3.2,0-5.8-0.9-8.3-2.8 c-12.6-9.8-25.3-19.6-37.9-29.3c-0.8-0.6-1.6-1.2-2.4-1.8c-1.1,1-0.6,2.2-0.6,3.2c0,9.1-0.1,18.2,0,27.4c0.1,2.7-0.8,3.4-3.3,3.2 c-3.9-0.2-7.7,0-11.6-0.1c-5-0.1-8.2-3.3-8.2-8.2c0-21.6,0-43.2,0-64.8c0-4.7,2.8-7.9,7.9-8.3c4.5-0.4,9-0.1,13.5-0.2 c2.4-0.1,1.7,1.6,1.7,2.9c0,9.1,0,18.2,0,27.4C389.6,346.7,389.6,347.9,389.6,349.9z"/><path fill="var(--market,currentColor)" d="M630.1,315.2c14.4,0,28.7,0,43.1,0c7.7,0,10.4,2.7,10.3,10.3c-0.1,3.7,1.6,8.6-0.7,10.7 c-2,1.8-6.9,0.6-10.5,0.6c-9.7,0-19.5,0.1-29.2-0.1c-2.7,0-3.2,0.8-3.2,3.4c0.1,17.7,0,35.5,0.1,53.2c0,3-0.8,4-3.7,3.7 c-2.6-0.3-5.2,0-7.9-0.1c-7.2,0-10-2.7-10-9.9c0-15.6-0.1-31.2,0.1-46.8c0-2.8-0.7-3.5-3.5-3.5c-11.9,0.2-23.7,0-35.6,0.1 c-2.3,0-3.4-0.4-3.2-3c0.2-2.9,0-5.7,0.1-8.6c0-7.2,2.8-10,10-10.1C600.9,315.2,615.5,315.2,630.1,315.2z"/></symbol>
+<symbol id="i-busca" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm4.8 11.3L20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-carro" viewBox="0 0 24 24"><path d="M3 4h2.4l2.3 11.2h9.9L20 7.5H6.2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm7.6 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-cubo" viewBox="0 0 24 24"><path d="M12 3 4 7.4v9.2L12 21l8-4.4V7.4L12 3Zm0 18v-9.2M4 7.4l8 4.4 8-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-celu" viewBox="0 0 24 24"><path d="M8 3h8a1.8 1.8 0 0 1 1.8 1.8v14.4A1.8 1.8 0 0 1 16 21H8a1.8 1.8 0 0 1-1.8-1.8V4.800A1.8 1.8 0 0 1 8 3Zm2.700 15h2.600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-regla" viewBox="0 0 24 24"><path d="M3 8.500h18v7H3zM7 8.500v3M11 8.500v4M15 8.500v3M19 8.500v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="barra" id="barra">
+  <b>Propuesta para 3dmarket.cl</b>
+  <div role="group" aria-label="Qué mirar"><button id="ver-sitio" aria-pressed="true">Prototipo</button><button id="ver-cambios" aria-pressed="false">Qué cambia</button></div>
+  <a class="compara" href="comparar.html">Comparar con hoy</a>
+  <div role="group" aria-label="Tamaño" class="aparato"><button id="ver-compu" aria-pressed="true">Computador</button><button id="ver-celu" aria-pressed="false">Celular</button></div>
+</div>
+
+<div id="sitio">
+<header class="tope" id="tope">
+  <a class="logo" href="#inicio" aria-label="3DMarket, ir al inicio"><svg viewBox="0 0 683.5 397.2" aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#talleres">Talleres</a><a href="#pedido">A pedido</a><a href="#vende">Vende aquí</a></nav>
+  <form class="busca" id="busca" role="search"><svg width="20" height="20" aria-hidden="true"><use href="#i-busca"/></svg><label class="oculto" for="q">Buscar piezas</label><input id="q" type="search" placeholder="Lámpara, aros, macetero…" autocomplete="off"></form>
+  <button class="ico" id="abre-carro" aria-label="Carrito"><svg width="25" height="25" aria-hidden="true"><use href="#i-carro"/></svg><b id="cuenta" hidden>0</b></button>
+  <button class="ico abre" id="abre-menu" aria-label="Menú" aria-expanded="false"><svg width="26" height="26" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</header>
+
+<main id="vistas">
+
+<!-- Portada -->
+<div data-v="inicio">
+  <section class="portada">
+    <div class="dice">
+      <h1>Míralo en tu casa antes de comprarlo</h1>
+      <p>Lámparas, aros, máscaras y maceteros impresos en 3D por talleres chilenos. Gíralos con el dedo, pruébatelos o ponlos en tu escritorio con la cámara del celular.</p>
+      <p class="acc"><a class="b blanco" href="#catalogo">Ver el catálogo</a><a class="b raya" href="#vende">Vender mis piezas</a></p>
+    </div>
+    <div class="escena" id="escena-portada">
+      <div class="estado" id="estado-portada"><b>Capa 0</b>de 1.075</div>
+      <fieldset class="carretes" id="carretes-portada"><legend>Base</legend></fieldset>
+    </div>
+  </section>
+
+  <section class="banda">
+    <div class="cab"><h2>Recién impresas</h2><a class="enlace" href="#catalogo">Ver todo el catálogo</a></div>
+    <div class="grilla" id="recientes"></div>
+  </section>
+
+  <section class="banda" style="padding-top:0">
+    <div class="cab"><h2>¿Para qué la quieres?</h2></div>
+    <div class="usos" id="usos"></div>
+  </section>
+
+  <section class="banda junto"><div class="cab"><h2>Pasa el celular por el escritorio</h2><p>La pieza aparece donde apuntas, a su tamaño real. Los aros, los lentes y las máscaras te los pruebas en la cara. Todo desde el navegador.</p></div></section>
+  <section class="mirador" id="mirador" aria-label="Una pieza vista en tu escritorio con el celular">
+    <div class="foto">
+      <div class="plano"><img src="img/escritorio.webp" width="1920" height="1080" alt="Un escritorio de madera con libros, una planta, una taza con lápices y un cuaderno" loading="lazy"></div>
+      <div class="celu" id="celu" tabindex="0" role="slider" aria-label="Celular: muévelo con las flechas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div class="rotulo" id="celu-rotulo"></div></div>
+    </div>
+  </section>
+  <div class="elige" id="elige" role="group" aria-label="Pieza que se muestra"></div>
+
+  <section class="banda">
+    <div class="cab"><h2>Quién las hace</h2><a class="enlace" href="#talleres">Ver todos los talleres</a></div>
+    <div id="talleres-inicio"></div>
+  </section>
+
+  <section class="banda pide"><div class="doble">
+    <div class="txt"><h2>¿No está en el catálogo? Pídela</h2>
+      <p>Cuenta qué necesitas, con las medidas, una foto o el archivo si lo tienes. Los talleres te mandan su precio y su plazo, y tú eliges.</p>
+      <p>Aquí también va lo que lleva grabado láser, sublimado o estampado, porque el catálogo es solo de impresión 3D.</p>
+      <a class="b oscuro" href="#pedido">Pedir una pieza</a></div>
+    <ul class="trato" aria-label="Un pedido de ejemplo">
+      <li class="pedido"><b>Soporte para colgar audífonos del escritorio</b><span>8 cm, negro, para el viernes</span></li>
+      <li class="cot"><b>Raviolini</b><span class="num">$7.500</span><span>Lista en 2 días hábiles</span></li>
+      <li class="cot elegida"><b>3DITEMS</b><span class="num">$6.900</span><span>Lista en 3 días hábiles</span><b>Elegida</b></li>
+      <li class="nota">Pedido y cotizaciones de ejemplo.</li>
+    </ul></div>
+  </section>
+
+  <section class="banda vende"><div class="doble">
+    <div class="txt"><h2>¿Tienes una impresora 3D? Pon tu vitrina</h2>
+      <p>Subes tus piezas con su modelo, la gente las gira y las ve en su casa, y 3DMarket cobra solo cuando vendes.</p>
+      <p>Las primeras 10 piezas no pagan mensualidad.</p>
+      <a class="b oscuro" href="#vende">Abrir mi taller</a></div>
+    <div class="reparto"><dl>
+      <div><dt>Vendes una lámpara en</dt><dd class="num">$15.990</dd></div>
+      <div><dt>Comisión, con Mercado Pago incluido (15%)</dt><dd class="num">−$2.399</dd></div>
+      <div class="total"><dt>Recibes</dt><dd class="num">$13.591</dd></div>
+    </dl></div></div>
+  </section>
+</div>
+
+<!-- Catálogo -->
+<div data-v="catalogo" hidden>
+  <div class="cat">
+    <div class="arriba"><h1 id="cat-titulo">Catálogo</h1><div class="chips" id="cat-usos" role="group" aria-label="Uso"></div>
+      <div class="linea"><p id="cat-cuenta" class="suave" aria-live="polite"></p><button class="b chico claro mostrar" id="ver-filtros" aria-expanded="false">Filtros</button>
+        <label>Ordenar por <select id="orden"><option value="nuevo">lo más nuevo</option><option value="menor">precio, de menor a mayor</option><option value="mayor">precio, de mayor a menor</option><option value="nombre">nombre</option></select></label></div></div>
+    <div class="filtros" id="filtros">
+      <fieldset><legend>Mostrar</legend><label class="marca"><input type="checkbox" id="f-3d">Con modelo 3D <span id="n-3d"></span></label><label class="marca"><input type="checkbox" id="f-ya">Lista para despachar <span id="n-ya"></span></label></fieldset>
+      <fieldset><legend>Precio hasta <output id="f-precio-v">$25.000</output></legend><input type="range" id="f-precio" min="3000" max="25000" step="1000" value="25000" aria-label="Precio máximo"></fieldset>
+      <fieldset id="f-talleres"><legend>Taller</legend></fieldset>
+      <button class="b chico claro" id="limpiar">Quitar filtros</button>
+    </div>
+    <div class="grilla" id="cat-grilla"></div>
+  </div>
+</div>
+
+<div data-v="pieza" hidden id="v-pieza"></div>
+
+<div data-v="talleres" hidden>
+  <section class="banda"><div class="cab"><div><h1>Talleres</h1><p>Cada taller fija sus precios, imprime y despacha. Aquí se ve quién está detrás de cada pieza.</p></div><a class="b chico" href="#vende">Abrir mi taller</a></div><div id="talleres-todos"></div></section>
+</div>
+
+<div data-v="taller" hidden id="v-taller"></div>
+
+<!-- A pedido -->
+<div data-v="pedido" hidden>
+  <div class="pagina">
+    <div class="intro"><h1>Pide lo que no encontraste</h1>
+      <p>Un repuesto que ya no venden, un regalo con nombre o la idea que dibujaste. Mientras más medidas pongas, más parecidas serán las cotizaciones.</p>
+      <form class="formu" id="f-pedido">
+        <div class="campo"><label for="p-que">¿Qué necesitas?</label><textarea id="p-que" required placeholder="Para qué es, dónde va y qué tiene que aguantar">Un soporte para colgar los audífonos bajo la cubierta del escritorio. La cubierta tiene 2,5 cm de grosor.</textarea></div>
+        <fieldset class="campo"><legend class="oculto">Medidas</legend><span>Medidas aproximadas, en cm</span><div class="tres"><label class="campo"><small>Ancho</small><input id="p-an" inputmode="decimal" value="4"></label><label class="campo"><small>Fondo</small><input id="p-fo" inputmode="decimal" value="9"></label><label class="campo"><small>Alto</small><input id="p-al" inputmode="decimal" value="8"></label></div></fieldset>
+        <div class="dos"><div class="campo"><label for="p-tec">Terminación</label><select id="p-tec"><option>Solo impresión 3D</option><option>Con grabado láser</option><option>Con sublimado o estampado</option><option>Pintada a mano</option></select></div>
+        <div class="campo"><label for="p-cuando">¿Para cuándo?</label><select id="p-cuando"><option>Sin apuro</option><option selected>En una semana</option><option>En dos semanas</option></select></div></div>
+        <button class="b" type="submit">Pedir cotizaciones</button>
+      </form></div>
+    <div><div class="banco" id="banco-pedido"><div class="medidas" id="m-pedido"></div></div>
+      <p class="suelta"><label class="b chico" for="stl-pedido">Subir un archivo STL</label><input class="oculto" type="file" id="stl-pedido" accept=".stl"><span class="nota">O arrástralo sobre la cama. No sale de tu equipo.</span></p>
+      <div id="cotizaciones" hidden><h2 style="margin-top:34px;font-size:28px">Tres talleres respondieron</h2><p class="nota" style="margin-top:6px">Cotizaciones de ejemplo.</p><ul class="cots" id="lista-cots"></ul></div></div>
+  </div>
+</div>
+
+<!-- Vende aquí -->
+<div data-v="vende" hidden>
+  <section class="gancho"><div><h1>Suelta tu archivo y mira tu vitrina</h1>
+      <p>Así la verían los compradores: se gira, muestra sus medidas y se pone en el escritorio de quien la mira. El archivo se abre en tu navegador y no se envía.</p>
+      <p class="acc"><label class="b oscuro" for="stl-vende">Elegir un STL</label><a class="b raya" href="#vende-planes">Ver cuánto recibes</a></p><input class="oculto" type="file" id="stl-vende" accept=".stl"></div>
+    <div class="banco" id="banco-vende"><div class="medidas" id="m-vende"></div></div></section>
+  <section class="banda" id="vende-planes"><div class="cab"><div><h2>Cuánto recibes</h2><p>La comisión ya incluye lo que cobra Mercado Pago. Los planes son una propuesta y falta confirmarlos.</p></div></div>
+    <div class="calc"><div class="formu">
+      <label class="campo"><span>Precio de la pieza <output id="c-precio-v"></output></span><input type="range" id="c-precio" min="2000" max="60000" step="500" value="13500"></label>
+      <label class="campo"><span>Piezas que vendes al mes <output id="c-ventas-v"></output></span><input type="range" id="c-ventas" min="1" max="120" value="20"></label>
+      <label class="campo"><span>Piezas publicadas <output id="c-pub-v"></output></span><input type="range" id="c-pub" min="1" max="120" value="18"></label>
+      <p class="suave" id="c-consejo" aria-live="polite"></p></div>
+    <div><div class="planes" id="planes" role="radiogroup" aria-label="Plan"></div><div class="reparto" style="margin-top:16px"><dl id="c-total"></dl></div></div></div></section>
+  <section class="banda" style="padding-top:0"><div class="cab"><h2>Lo que hay que tener</h2></div>
+    <ul class="reglas"><li><h3>Piezas impresas en 3D</h3><p>El catálogo es solo de impresión 3D. El láser, el sublimado y el estampado se ofrecen en A pedido.</p></li>
+      <li><h3>Una ficha por diseño</h3><p>Los colores y tamaños van dentro de la misma ficha y no gastan cupo.</p></li>
+      <li><h3>Medidas, material y plazo</h3><p>Sin esos tres datos la pieza no se publica. Son los que más pregunta la gente.</p></li>
+      <li><h3>Fotos propias o el modelo</h3><p>Si subes el STL, 3DMarket saca las imágenes. No se aceptan fotos del diseñador original con su marca encima.</p></li>
+      <li><h3>Inicio de actividades en el SII</h3><p>Desde 2026 los marketplaces tienen que pedirlo a quien vende.</p></li>
+      <li><h3>Permiso para vender el diseño</h3><p>Diseños tuyos o con licencia comercial. Lo confirmas al publicar cada pieza.</p></li></ul></section>
+</div>
+
+<!-- Pago -->
+<div data-v="pago" hidden><div class="pagina">
+  <div class="intro"><h1>Datos para el despacho</h1><p>Es un prototipo: no se cobra ni se envía nada.</p>
+    <form class="formu" id="f-pago"><div class="campo"><label for="g-correo">Correo</label><input id="g-correo" type="email" autocomplete="off" placeholder="Para mandarte la boleta y el seguimiento"></div>
+      <div class="dos"><div class="campo"><label for="g-nombre">Nombre y apellido</label><input id="g-nombre" autocomplete="off"></div><div class="campo"><label for="g-fono">Teléfono</label><input id="g-fono" inputmode="tel" autocomplete="off" placeholder="9 1234 5678"></div></div>
+      <div class="dos"><div class="campo"><label for="g-region">Región</label><select id="g-region"><option>Metropolitana</option><option>Valparaíso</option><option>Biobío</option><option>Los Lagos</option></select></div><div class="campo"><label for="g-comuna">Comuna</label><input id="g-comuna" autocomplete="off" value="Ñuñoa"></div></div>
+      <div class="campo"><label for="g-calle">Calle, número y departamento</label><input id="g-calle" autocomplete="off"></div>
+      <label class="marca"><input type="checkbox" id="g-term"> Leí los términos y sé hasta cuándo puedo devolver cada pieza</label>
+      <button class="b" type="submit">Pagar con Mercado Pago</button></form></div>
+  <div id="resumen"></div></div></div>
+
+<!-- Ayuda -->
+<div data-v="ayuda" hidden><section class="banda"><div class="cab"><div><h1>Ayuda</h1><p>Las páginas que hoy faltan en el sitio, con un texto para partir.</p></div></div>
+  <ul class="reglas">
+    <li id="ayuda-despachos"><h3>Despachos y plazos</h3><p>Cada taller despacha lo suyo. Si compras a dos talleres, llegan dos paquetes y pagas dos despachos: lo ves antes de pagar. El plazo suma los días para imprimir y los días de transporte.</p></li>
+    <li id="ayuda-cambios"><h3>Cambios y derecho a retracto</h3><p>Tienes 10 días desde que recibes la pieza para arrepentirte. No se aplica a lo que se hace a tu medida o con tu nombre: esas piezas lo dicen junto al precio.</p></li>
+    <li id="ayuda-falla"><h3>Llegó con una falla</h3><p>Escríbele al taller desde tu pedido, con una foto. Tienes seis meses de garantía legal: cambio, reparación o devolución de la plata, a tu elección.</p></li>
+    <li id="ayuda-cuidado"><h3>Cómo cuidar una pieza impresa</h3><p>Límpiala con un paño húmedo. El PLA se deforma sobre los 55 °C: no la dejes en el auto al sol ni la metas al lavavajillas.</p></li>
+    <li id="ayuda-contacto"><h3>Contacto</h3><p>contacto@3dmarket.cl. Para dudas de una pieza conviene preguntarle directo al taller, desde la ficha.</p></li>
+    <li id="ayuda-legal"><h3>Términos y privacidad</h3><p>Aquí van los textos legales completos: quién vende, quién responde, qué datos se guardan y cómo borrarlos. Hay que redactarlos antes de abrir.</p></li>
+  </ul></section></div>
+</main>
+
+<footer class="pie"><div class="cols">
+  <div><svg viewBox="0 0 683.5 397.2" role="img" aria-label="3DMarket"><use href="#logo"/></svg><p>Piezas impresas en 3D por talleres chilenos.</p></div>
+  <div><h3>Comprar</h3><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#talleres">Talleres</a></li><li><a href="#pedido">A pedido</a></li></ul></div>
+  <div><h3>Vender</h3><ul><li><a href="#vende">Abrir mi taller</a></li><li><a href="#vende-planes">Planes y comisión</a></li></ul></div>
+  <div><h3>Ayuda</h3><ul><li><a href="#ayuda-despachos">Despachos y plazos</a></li><li><a href="#ayuda-cambios">Cambios y retracto</a></li><li><a href="#ayuda-contacto">Contacto</a></li><li><a href="#ayuda-legal">Términos y privacidad</a></li></ul></div>
+</div><p class="cierre">Prototipo. Precios, fotos y tiendas son los del sitio de hoy; medidas, plazos, colores, despachos y cotizaciones son de ejemplo.</p></footer>
+</div>
+
+<div id="v-cambios" class="cambios" hidden>
+  <div class="intro"><h1>Qué cambia y por qué</h1>
+    <p>Hoy 3dmarket.cl se ve como cualquier tienda: una foto arriba, tarjetas y descuentos. Lo que la distingue es que cada pieza se puede girar y ver en tu casa antes de comprarla, y hoy eso no se nota. La propuesta parte por ahí y ordena todo lo demás alrededor.</p>
+    <p>Se quedan el logo, el violeta, el catálogo, los personajes y las tiendas. La idea que une las pantallas es la cama de impresión: cada pieza va sobre su plancha, con el precio en la pestaña, y en 3D cada cuadro de la grilla mide 1 cm.</p></div>
+  <div class="antes"><figure><img src="img/hoy.webp" alt="La portada actual de 3dmarket.cl" width="1100" height="688" loading="lazy"><figcaption>Hoy</figcaption></figure><figure><img src="img/propuesta.webp" alt="La portada propuesta" width="1100" height="688" loading="lazy"><figcaption>Propuesta</figcaption></figure></div>
+
+  <h2>Pantalla por pantalla</h2>
+  <table class="tabla"><thead><tr><th>Pantalla</th><th>Hoy</th><th>Propuesta</th><th>Qué hay que hacer</th></tr></thead><tbody>
+    <tr><th scope="row"><a href="#inicio">Portada</a></th><td data-l="Hoy">Un banner de fotos, y debajo categorías y tarjetas de productos.</td><td data-l="Propuesta">Una lámpara que se imprime y después se gira. Debajo, piezas para comprar.</td><td data-l="Qué hacer">Plantilla nueva y el visor 3D.</td></tr>
+    <tr><th scope="row"><a href="#catalogo">Catálogo</a></th><td data-l="Hoy">20 categorías, cuatro de ellas vacías. No se filtra por precio, taller ni plazo.</td><td data-l="Propuesta">Siete usos y filtros por precio, taller, plazo y «con modelo 3D».</td><td data-l="Qué hacer">Plantilla y tres datos por pieza: medidas, material y días de impresión.</td></tr>
+    <tr><th scope="row"><a href="#pieza-261">Ficha</a></th><td data-l="Hoy">Casi siempre una foto y una línea de texto. El probador se abre con un botón.</td><td data-l="Propuesta">Primero el 3D, con medidas dibujadas y colores. Al lado, cuándo llega y cuánto cuesta el despacho.</td><td data-l="Qué hacer">Plantilla. El probador ya funciona en el sitio.</td></tr>
+    <tr><th scope="row"><a href="#taller-aritos">Taller</a></th><td data-l="Hoy">El mismo catálogo, con el nombre de la tienda arriba.</td><td data-l="Propuesta">Una página propia, con su color, sus fotos y su plazo.</td><td data-l="Qué hacer">Plantilla y tres datos más en el perfil del vendedor.</td></tr>
+    <tr><th scope="row">Carrito</th><td data-l="Hoy">Una sola lista, con el despacho de cada tienda al final.</td><td data-l="Propuesta">Un grupo por taller, cada uno con su despacho y su fecha.</td><td data-l="Qué hacer">Plantilla del carrito.</td></tr>
+    <tr><th scope="row"><a href="#vende">Vende aquí</a></th><td data-l="Hoy">El registro está al final de «Mi cuenta».</td><td data-l="Propuesta">Página propia, con el archivo del vendedor puesto en su vitrina y una calculadora.</td><td data-l="Qué hacer">Página nueva, conectada al registro que ya existe.</td></tr>
+    <tr><th scope="row"><a href="#pedido">A pedido</a></th><td data-l="Hoy">No existe.</td><td data-l="Propuesta">El cliente describe, los talleres cotizan y él elige.</td><td data-l="Qué hacer">Módulo nuevo. Es lo más largo de todo.</td></tr>
+  </tbody></table>
+
+  <h2>En qué orden</h2>
+  <ul class="puntos"><li><b>Los arreglos de textos, enlaces y rapidez ya están en el sitio de hoy.</b> Falta encender el pago.</li><li><b>Primero la ficha y el catálogo.</b> Es donde se decide la compra y donde se nota el 3D.</li><li><b>Luego la portada, los talleres y el carrito.</b></li><li><b>Al final, «Vende aquí» y «A pedido».</b> Sirven cuando haya más talleres que invitar.</li></ul>
+
+  <h2>Qué es real y qué es de ejemplo</h2>
+  <ul class="puntos"><li>Los precios, las fotos y las cinco tiendas son los del sitio de hoy.</li><li>Las medidas, los plazos, los colores, los despachos, las cotizaciones y los planes son de ejemplo. Los planes falta confirmarlos.</li><li>Las cuatro lámparas y el macetero de luna se dibujaron en 3D para esta propuesta. Los otros cinco modelos son los del sitio, aligerados.</li><li>«Pruébatelo» y «En tu escritorio» muestran cómo se vería. En el sitio real abren la cámara del celular.</li><li>Hello Kitty y Pompompurin Cupido no tienen precio hoy; aquí van a $4.990, como las otras dos de esa tienda.</li><li>La repisa escalonada no está: su propia ficha dice que es de MDF, y el catálogo queda solo para impresión 3D.</li></ul>
+</div>
+<div id="telefono" class="telefono" hidden></div>
+
+<div id="carro" hidden><div class="velo" id="velo"></div><aside class="carro" role="dialog" aria-modal="true" aria-label="Carrito"><header><h2>Tu carrito</h2><button class="ico" id="cierra-carro" aria-label="Cerrar"><svg width="24" height="24" aria-hidden="true"><use href="#i-x"/></svg></button></header><div class="lista" id="carro-lista"></div><div class="pie-carro" id="carro-pie"></div></aside></div>
+<div class="aviso" id="aviso" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
